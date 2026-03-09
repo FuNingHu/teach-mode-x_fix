@@ -1,0 +1,11 @@
+metadata:
+  vendorID: "universal-robots"
+  urcapID: "smart-skill-teach-mode"
+  vendorName: "Universal Robots A/S"
+  urcapName: "Smart Skill Teach Mode Contribution"
+  version: 1.0.3
+artifacts:
+  webArchives:
+  - id: "smart-skill-teach-mode-frontend"
+    folder: "smart-skill-teach-mode-frontend"
+  

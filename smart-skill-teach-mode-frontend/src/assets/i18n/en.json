@@ -1,0 +1,17 @@
+{
+  "program": {
+    "tree": {
+      "nodes": {
+        "universal-robots-smart-skill-teach-mode-path-playback-program-node": "Path Playback Program Node"
+      }
+    }
+  },
+  "presenter": {
+    "label": "Path Playback Program Node"
+  },
+  "smart-skills": {
+    "universal-robots-smart-skill-teach-mode-record-path-smart-skill": {
+      "title": "Record Path Smart Skill"
+    }
+  }
+}

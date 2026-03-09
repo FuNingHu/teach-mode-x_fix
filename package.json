@@ -1,0 +1,33 @@
+{
+    "name": "smart-skill-teach-mode",
+    "version": "0.0.0",
+    "scripts": {
+        "start": "npm run start --prefix smart-skill-teach-mode-frontend",
+        "install-frontend": "npm install --prefix smart-skill-teach-mode-frontend",
+        "lint": "npm run lint --prefix smart-skill-teach-mode-frontend",
+        "build-frontend": "npm run build --prefix smart-skill-teach-mode-frontend",
+        "copy-frontend": "ncp 'smart-skill-teach-mode-frontend/dist' 'dist'",
+        "write-sbom": "npm run write-sbom-frontend",
+        "write-sbom-frontend": "write-ur-packages ./smart-skill-teach-mode-frontend/package-lock.json dist",
+        "prebuild": "npm run clean-dist && npm run clean-target && npm run validate-manifest",
+        "build-arm": "export ARCH=linux/arm64 && npm run build",
+        "postinstall": "npm run install-frontend",
+        "build": "npm run build-frontend",
+        "prepackage": "mkdir dist && npm run copy-frontend && npm run copy-manifest && npm run copy-license && npm run write-sbom",
+        "postbuild": "npm run package",
+        "package": "package-urcap dist target",
+        "copy-manifest": "ncp 'manifest.yaml' 'dist/manifest.yaml'",
+        "copy-license": "ncp 'LICENSE' 'dist/LICENSE'",
+        "clean-dist": "rimraf dist",
+        "clean-target": "rimraf target",
+        "install-urcap": "install-urcap 'target/smart-skill-teach-mode*.urcapx' '../manifest-spec-19.10.24.json'",
+        "delete-urcap": "delete-urcap universal-robots smart-skill-teach-mode",
+        "validate-manifest": "validate-manifest 'manifest.yaml' '../manifest-spec-19.10.24.json'"
+    },
+    "private": true,
+    "devDependencies": {
+        "@universal-robots/urcap-utils": "2.1.2",
+        "rimraf": "5.0.7",
+        "ncp": "2.0.0"
+    }
+}
